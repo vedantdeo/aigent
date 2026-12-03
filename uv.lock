@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -81,7 +81,7 @@ graph = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", specifier = ">=1.4.0" },
-    { name = "cltrplusf", git = "https://github.com/vedantdeo/cltrplusf?branch=main" },
+    { name = "cltrplusf", git = "https://github.com/vedantdeo/cltrplusf?branch=snap-2026-12-04" },
     { name = "docling", specifier = ">=2.140.0" },
     { name = "httpx2", specifier = ">=2.12.0" },
     { name = "langfuse", specifier = ">=4.15.6" },
@@ -97,7 +97,7 @@ requires-dist = [
     { name = "rapidocr", specifier = ">=3.10.0" },
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "sentence-transformers", specifier = ">=6.0.1" },
-    { name = "underhood", git = "https://github.com/vedantdeo/underhood?branch=main" },
+    { name = "underhood", git = "https://github.com/vedantdeo/underhood?branch=snap-2026-12-04" },
 ]
 
 [package.metadata.requires-dev]
@@ -588,7 +588,7 @@ wheels = [
 [[package]]
 name = "cltrplusf"
 version = "0.1.0"
-source = { git = "https://github.com/vedantdeo/cltrplusf?branch=main#f0b905f3209890ec031bb6b474d34e2cdb3c90fb" }
+source = { git = "https://github.com/vedantdeo/cltrplusf?branch=snap-2026-12-04#e086a54e7a0d61927e6d4a6e56771799b9f098a2" }
 dependencies = [
     { name = "docling" },
     { name = "numpy" },
@@ -4433,7 +4433,7 @@ wheels = [
 [[package]]
 name = "underhood"
 version = "0.1.0"
-source = { git = "https://github.com/vedantdeo/underhood?branch=main#16b5437a1b28b37425370643117eac8a297fb2b4" }
+source = { git = "https://github.com/vedantdeo/underhood?branch=snap-2026-12-04#16b5437a1b28b37425370643117eac8a297fb2b4" }
 dependencies = [
     { name = "hostllm" },
 ]
