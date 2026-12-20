@@ -588,7 +588,7 @@ wheels = [
 [[package]]
 name = "cltrplusf"
 version = "0.1.0"
-source = { git = "https://github.com/vedantdeo/cltrplusf?branch=main#f0b905f3209890ec031bb6b474d34e2cdb3c90fb" }
+source = { git = "https://github.com/vedantdeo/cltrplusf?branch=main#9b145074f1163b487c729fe787ea271c8f675946" }
 dependencies = [
     { name = "docling" },
     { name = "numpy" },
