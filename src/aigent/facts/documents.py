@@ -17,7 +17,7 @@ from typing import cast
 
 import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
-from cltrplusf import corpus, printed
+from cltrplusf import printed, rendering
 from cltrplusf.chunk import Document
 from cltrplusf.config import (
     DOCLING_DEVICE,
@@ -26,18 +26,20 @@ from cltrplusf.config import (
 from cltrplusf.corpus import (
     CACHE_DIR,
     CORPUS_DIR,
-    Element,
     StoredDocument,
-    assembled,
-    captions_restored,
     document_from_json,
+    write_cached,
+)
+from cltrplusf.filed import lines_fingerprint, load_lines_cached
+from cltrplusf.parse import captions_restored
+from cltrplusf.rendering import (
+    Element,
+    assembled,
     elements_of,
     header_rows,
     section_rows,
     table_rows,
-    write_cached,
 )
-from cltrplusf.filed import lines_fingerprint, load_lines_cached
 from docling.datamodel.accelerator_options import AcceleratorDevice, AcceleratorOptions
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import OcrMode, PdfPipelineOptions, RapidOcrOptions
@@ -222,7 +224,7 @@ _REOCR_FINGERPRINT = hashlib.sha256(
     (
         "".join(inspect.getsource(f) for f in (strip_text_layer, _reocr_converter, _reocr_parse))
         + f"docling {version('docling')}|{VERIFY_REOCR} {version(VERIFY_REOCR)}"
-        + f"|{corpus.ingest_fingerprint()}|{DOCLING_QUEUE_MAX_SIZE}"
+        + f"|{rendering.fingerprint()}|{DOCLING_QUEUE_MAX_SIZE}"
     ).encode()
 ).hexdigest()[:12]
 
@@ -394,7 +396,7 @@ def statements(rows: Rows, header: int, sections: tuple[int, ...]) -> list[Eleme
 def html_elements(document: DoclingDocument) -> list[list[Element]]:
     """A Docling reading of an HTML page as one page of elements in reading order, tables row by
     row, a lone "%" cell joined to its figure, and a table holding several statements split into
-    one per statement; `retrieval.corpus.elements_of` keeps only items placed on a PDF page."""
+    one per statement; `cltrplusf.rendering.elements_of` keeps only items placed on a PDF page."""
     page: list[Element] = []
     for item, _ in document.iterate_items(traverse_pictures=True):
         if not isinstance(item, DocItem) or item.content_layer != ContentLayer.BODY:
@@ -452,7 +454,7 @@ _HTML_FINGERPRINT = hashlib.sha256(
             for f in (percent_joined, statement_starts, statements, html_elements, load_html)
         )
         + f"|{_FIGURE.pattern}|{_DATE.pattern}|docling {version('docling')}"
-        + f"|{corpus.ingest_fingerprint()}"
+        + f"|{rendering.fingerprint()}"
     ).encode()
 ).hexdigest()[:12]
 

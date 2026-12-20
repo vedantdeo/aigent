@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from cltrplusf.chunk import Document, by_element
-from cltrplusf.corpus import assembled, elements_of
+from cltrplusf.rendering import assembled, elements_of
 from cltrplusf.testing import Grid, Heading, Piece, docling
 from underhood.tooldata.labels import Label, check_call
 

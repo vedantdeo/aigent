@@ -35,8 +35,9 @@ from pathlib import Path
 from typing import cast
 
 import psutil
+from cltrplusf import corpus
 from cltrplusf.chunk import Document, Table
-from cltrplusf.corpus import assembled, elements_of, parse_cached
+from cltrplusf.rendering import rendered
 
 from aigent.facts.build import build
 from aigent.facts.cfg_facts import (
@@ -528,8 +529,7 @@ def docling_tables(name: str, verify_dir: Path = VERIFY_DIR) -> tuple[Table, ...
     if is_reading(name) or entry["format"] != "pdf":
         return None
     path = verify_dir / name
-    parsed = parse_cached(path, doc_id_of(name))
-    return assembled(doc_id_of(name), elements_of(parsed), source=str(path)).tables
+    return rendered(path, doc_id_of(name), corpus.reading(path, doc_id_of(name))).tables
 
 
 def table_page(

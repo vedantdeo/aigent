@@ -379,85 +379,85 @@ decisions behind it. It is ~90k tokens, so search and slice it; never read it wh
     - L2821 roadmap
 - L2828 3. Edges
   - L2832 Imports (generated)
-  - L3417 Layering rules (checked)
-  - L3467 Reads and writes
-  - L3481 Enforcement and control flow
-  - L3534 Tested-by
-  - L3570 Environment
-- L3598 4. Invariants
-    - L3602 Invariant 1: Every paid call is preceded by a free count and the per-request check
-    - L3608 Invariant 2: Cost is reported, always
-    - L3612 Invariant 3: The assistant turn is echoed back verbatim
-    - L3615 Invariant 4: All tool results for one turn go back in ONE user message
-    - L3620 Invariant 5: Tool errors are `tool_result` with `is_error: True`, never exceptions
-    - L3624 Invariant 6: Both loops are capped
-    - L3631 Invariant 7: A file tool resolves before it compares
-    - L3637 Invariant 8: One home each for constants, clients, prices and model calls
-    - L3644 Invariant 9: Paid tests carry `@pytest.mark.live`
-    - L3647 Invariant 10: Types are complete
-    - L3650 Invariant 11: An eval survives its own bad rows
-    - L3654 Invariant 12: Every dollar an eval spends lands in one budget
-    - L3661 Invariant 13: A model is asked to read, never to join
-    - L3666 Invariant 14: The harness imports no capability module
-    - L3670 Invariant 15: An eval is a measurement, so nothing about it may wobble
-    - L3676 Invariant 16: A prompt never quotes its own test set
-    - L3683 Invariant 17: A chunk id belongs to one inventory, and the inventory names its strategy
-    - L3688 Invariant 18: Retrieval is graded before generation, and it is free
-    - L3693 Invariant 19: A page never leaves the page sequence
-    - L3698 Invariant 20: A retrieval label must identify one document, not merely appear in one
-    - L3704 Invariant 21: The ranking that is measured is the ranking that is used
-    - L3710 Invariant 22: A ceiling refuses spending before it happens, not only after
-    - L3717 Invariant 23: Every error the package defines lives in `errors`
-    - L3722 Invariant 24: A call is shaped by the client it goes to
-    - L3728 Invariant 25: A cache is keyed by everything that made its contents, and is asked for, never assumed
-    - L3734 Invariant 26: Tracing observes and never steers
-    - L3740 Invariant 27: A request is sent again only if it cannot have been billed
-    - L3746 Invariant 28: Text someone else wrote reaches the model fenced
-    - L3752 Invariant 29: A write runs only where a caller opted in, and never overwrites
-    - L3758 Invariant 30: The facts database's XBRL rows are what the filing states, or an issue
-    - L3764 Invariant 31: A per-share figure is compared only on one share basis
-    - L3770 Invariant 32: A filed figure is matched only against text, and its stamp names the copy and the reading
-    - L3776 Invariant 33: A machine check lasts only as long as the reading it agreed by
-- L3782 5. Where the next work attaches
-  - L3786 5.1 Open seams
-    - L3788 Seam: Facts database — step 2
-    - L3794 Seam: Week 6 — LangGraph agent
-    - L3798 Seam: Week 5 — async and batch evals
-    - L3805 Seam: Week 4 — compaction, when a task outgrows a turn
-    - L3811 Seam: Week 3 — measure a pattern
-    - L3816 Seam: Week 3 — tool-description experiment (**postponed 2026-09-22**)
-    - L3821 Seam: Week 3 — anything that searches the reports
-    - L3828 Seam: adding a tool
-    - L3832 Seam: adding a grader
-  - L3836 5.2 Consumed and superseded seams
-    - L3838 Seam: Week 1 — Project 1a
-    - L3843 Seam: Week 1 — prompt caching
-    - L3849 Seam: superseded — caching as two variants of one eval
-    - L3854 Seam: Week 1 — measure the un-saturated eval
-    - L3860 Seam: Week 1 — label the backlog
-    - L3865 Seam: Week 1 — break things on purpose
-    - L3871 Seam: Week 2 — retrieval metrics
-    - L3877 Seam: Week 2 — the four modules
-    - L3883 Seam: Week 2 — the corpus
-    - L3889 Seam: Week 2 — the retrieval dataset
-    - L3894 Seam: Week 2 — the measured run
-    - L3900 Seam: superseded — questions labelled with a quote
-    - L3905 Seam: Week 2 — hybrid and rerank
-    - L3911 Seam: Week 2 — answer-level eval
-    - L3919 Seam: Week 2 — RAG milestone `v0.1-rag`
-    - L3925 Seam: Week 3 — every model call through `llm`
-    - L3932 Seam: Week 3 — the five workflow patterns
-    - L3938 Seam: Week 3 — orchestrator-workers as a graph
-    - L3945 Seam: Week 4 — the toy fine-tune
-    - L3951 Seam: Week 3 — answer locally, judge on Anthropic
-    - L3957 Seam: Week 3 — context management
-    - L3962 Seam: Week 3 — server-side web search
-    - L3969 Seam: Week 5 — SDK tool runner
-    - L3975 Seam: Week 5 — tracing
-    - L3982 Seam: Week 5 — explicit retries
-    - L3988 Seam: Week 5 — guardrails
-    - L3995 Seam: Week 6 — MCP client
-- L4003 Maintenance
+  - L3420 Layering rules (checked)
+  - L3470 Reads and writes
+  - L3484 Enforcement and control flow
+  - L3537 Tested-by
+  - L3573 Environment
+- L3601 4. Invariants
+    - L3605 Invariant 1: Every paid call is preceded by a free count and the per-request check
+    - L3611 Invariant 2: Cost is reported, always
+    - L3615 Invariant 3: The assistant turn is echoed back verbatim
+    - L3618 Invariant 4: All tool results for one turn go back in ONE user message
+    - L3623 Invariant 5: Tool errors are `tool_result` with `is_error: True`, never exceptions
+    - L3627 Invariant 6: Both loops are capped
+    - L3634 Invariant 7: A file tool resolves before it compares
+    - L3640 Invariant 8: One home each for constants, clients, prices and model calls
+    - L3647 Invariant 9: Paid tests carry `@pytest.mark.live`
+    - L3650 Invariant 10: Types are complete
+    - L3653 Invariant 11: An eval survives its own bad rows
+    - L3657 Invariant 12: Every dollar an eval spends lands in one budget
+    - L3664 Invariant 13: A model is asked to read, never to join
+    - L3669 Invariant 14: The harness imports no capability module
+    - L3673 Invariant 15: An eval is a measurement, so nothing about it may wobble
+    - L3679 Invariant 16: A prompt never quotes its own test set
+    - L3686 Invariant 17: A chunk id belongs to one inventory, and the inventory names its strategy
+    - L3691 Invariant 18: Retrieval is graded before generation, and it is free
+    - L3696 Invariant 19: A page never leaves the page sequence
+    - L3701 Invariant 20: A retrieval label must identify one document, not merely appear in one
+    - L3707 Invariant 21: The ranking that is measured is the ranking that is used
+    - L3713 Invariant 22: A ceiling refuses spending before it happens, not only after
+    - L3720 Invariant 23: Every error the package defines lives in `errors`
+    - L3725 Invariant 24: A call is shaped by the client it goes to
+    - L3731 Invariant 25: A cache is keyed by everything that made its contents, and is asked for, never assumed
+    - L3737 Invariant 26: Tracing observes and never steers
+    - L3743 Invariant 27: A request is sent again only if it cannot have been billed
+    - L3749 Invariant 28: Text someone else wrote reaches the model fenced
+    - L3755 Invariant 29: A write runs only where a caller opted in, and never overwrites
+    - L3761 Invariant 30: The facts database's XBRL rows are what the filing states, or an issue
+    - L3767 Invariant 31: A per-share figure is compared only on one share basis
+    - L3773 Invariant 32: A filed figure is matched only against text, and its stamp names the copy and the reading
+    - L3779 Invariant 33: A machine check lasts only as long as the reading it agreed by
+- L3785 5. Where the next work attaches
+  - L3789 5.1 Open seams
+    - L3791 Seam: Facts database — step 2
+    - L3797 Seam: Week 6 — LangGraph agent
+    - L3801 Seam: Week 5 — async and batch evals
+    - L3808 Seam: Week 4 — compaction, when a task outgrows a turn
+    - L3814 Seam: Week 3 — measure a pattern
+    - L3819 Seam: Week 3 — tool-description experiment (**postponed 2026-09-22**)
+    - L3824 Seam: Week 3 — anything that searches the reports
+    - L3831 Seam: adding a tool
+    - L3835 Seam: adding a grader
+  - L3839 5.2 Consumed and superseded seams
+    - L3841 Seam: Week 1 — Project 1a
+    - L3846 Seam: Week 1 — prompt caching
+    - L3852 Seam: superseded — caching as two variants of one eval
+    - L3857 Seam: Week 1 — measure the un-saturated eval
+    - L3863 Seam: Week 1 — label the backlog
+    - L3868 Seam: Week 1 — break things on purpose
+    - L3874 Seam: Week 2 — retrieval metrics
+    - L3880 Seam: Week 2 — the four modules
+    - L3886 Seam: Week 2 — the corpus
+    - L3892 Seam: Week 2 — the retrieval dataset
+    - L3897 Seam: Week 2 — the measured run
+    - L3903 Seam: superseded — questions labelled with a quote
+    - L3908 Seam: Week 2 — hybrid and rerank
+    - L3914 Seam: Week 2 — answer-level eval
+    - L3922 Seam: Week 2 — RAG milestone `v0.1-rag`
+    - L3928 Seam: Week 3 — every model call through `llm`
+    - L3935 Seam: Week 3 — the five workflow patterns
+    - L3941 Seam: Week 3 — orchestrator-workers as a graph
+    - L3948 Seam: Week 4 — the toy fine-tune
+    - L3954 Seam: Week 3 — answer locally, judge on Anthropic
+    - L3960 Seam: Week 3 — context management
+    - L3965 Seam: Week 3 — server-side web search
+    - L3972 Seam: Week 5 — SDK tool runner
+    - L3978 Seam: Week 5 — tracing
+    - L3985 Seam: Week 5 — explicit retries
+    - L3991 Seam: Week 5 — guardrails
+    - L3998 Seam: Week 6 — MCP client
+- L4006 Maintenance
 <!-- /generated:toc -->
 
 ## 0. Orientation
@@ -983,7 +983,7 @@ Stable IDs are `module.Symbol`. Cite them in future notes; they survive line dri
 #### `facts.documents`
 - **At:** `src/aigent/facts/documents.py`
 - **Is:** module. **The filed documents the XBRL cross-check reads against**, under `corpus/verify/` (outside both the retrieval corpus and `corpus/training/`): `results/<TICKER>-<quarter end>.pdf|.htm` and `annual/<TICKER>-FY<yy>.pdf`, listed in a sorted `manifest.json` with URL, SHA-256, fetch time, `source` (`nse` or `sec-6k`), and the fields `flag_documents` sets: `format` (`pdf`/`html`), `pages`, `text_less_pages` and `ocr_pages`. `origin(entry)` is `<source>-<format>`, the stamp's prefix, with `-ocr` for a scan read through its OCR text (`nse-pdf-ocr`). `ticker_of(name)` is the company a manifest path names. `doc_id_of(name)` is its name in the parse cache, `verify-<folder>-<stem>` (`annual/ITC-FY25.pdf` is `verify-annual-ITC-FY25`), so a corpus or training copy of the same report never evicts it; `load_verify_document` reads by it. **Re-OCR'd readings:** `readings_of(name, entry)` is an entry and, for a scan of a `VERIFY_OCR_TICKERS` company (image-only scans too), its reading `<name>#rapidocr`; `build_reocr` copies the scan with its text layer removed (`strip_text_layer`: Docling reads a table's words from the text layer before any OCR), reads it with RapidOCR on every page (torch backend, the queue cap) and renders it through the corpus's `elements_of` and `assembled`, cached as `verify-<folder>-<stem>-rapidocr-<scan digest>-<re-OCR fingerprint>.json`, the fingerprint over its own code, the Docling and RapidOCR versions and the corpus's ingest fingerprint, so the corpus parse is untouched; `load_reocr` reads a built one and refuses, naming the command, one not built; `origin_of` stamps a reading `<source>-<format>-rapidocr-<version>`.
-- **Contract:** `text_less_pages` counts a page text-less below `VERIFY_MIN_TEXT_CHARS` characters in its text layer; `ocr_pages` are the pages whose text objects are mostly drawn invisible (render mode 3), a scan with OCR text behind it; `is_scan` is more than `VERIFY_MAX_TEXT_LESS_SHARE` of a PDF's pages text-less or OCR'd, a page both counted once. `load_verify_document(name)` reads an entry by its recorded format: a PDF through **`load_lines_cached`**, three cache layers in `corpus/.cache/`, each holding different data and stable below volatile: Docling's reading (`retrieval.corpus.parse_cached`, `.docling`, OCR off), the words of each page Docling found a table on (`load_words_cached`: `read_words` opens the PDF through `rupees_decoded` and places `facts.line_rows.page_words` on the page as displayed by its stated rotation, boxes to 0.01 pt; `<doc>-words-<pdf digest>-<words fingerprint>.json.gz`, the fingerprint over that code, `line_rows.GRID` and `retrieval.corpus.parse_fingerprint()`), and the document as the cross-check reads it (`<doc>-lines-<pdf digest>-<lines fingerprint>.json`: rendered from the `.docling` by `elements_of` and `assembled` in memory, then `with_line_rows`; the fingerprint over the whole `facts.line_rows` module, `facts.printed`, `with_line_rows`, `VERIFY_LINE_GAP`, `VERIFY_BAND_MIN_SHARE`, `VERIFY_WRAP_GAP`, the words fingerprint and the ingest fingerprint, so a new helper there cannot go stale), so a re-rowing change rebuilds only the last layer (about a minute for the 108 filed PDFs) and never re-reads a PDF. Each layer writes aside and moves into place, rebuilds a file that does not read back, and sweeps superseded ones. **`with_line_rows(document, parsed, words)`** matches each rendered table to Docling's next table whose rows it contains (ValueError when none does) and replaces its body with `facts.line_rows.line_rows`, keeping its captions, footnotes and Docling's rows above the first of two figures, and capping its header count and section marks at those kept; a table `layout` refuses, or with no word in its body, stays as Docling read it; an HTML filing through Docling's HTML reader and `html_elements` (one page, body items in reading order, tables by `table_rows`, a lone `%` cell joined to the figure before it by `percent_joined`, and a table holding several statements split by `statement_starts` before the text rows leading to each row of two or more dates that follows figures, each part its own element with sections re-based and Docling's header count on the first only), not cached. `is_ocr_scan` is a scan that is within `VERIFY_MAX_TEXT_LESS_SHARE` on its text-less pages alone, its pages OCR'd. **`refusal(name, entry, ocr_tickers)`** says why an entry cannot be read: not flagged (`ocr_pages` included), or a scan, unless it `is_ocr_scan` and its company is in `VERIFY_OCR_TICKERS`. `usable_readings` lists every results or annual report reading that can be read: each filed copy `refusal` allows and each built re-OCR'd reading (the cross-check's and the table pages' list). `load_verify_document` raises KeyError for a name not in the manifest and ValueError for any refusal; `facts.crosscheck` leaves refused documents out. `reading_fingerprint()` hashes every reading's fingerprint (re-rowed PDF, re-OCR, HTML) with which reading is used, for the cross-check's stamps.
+- **Contract:** `text_less_pages` counts a page text-less below `VERIFY_MIN_TEXT_CHARS` characters in its text layer; `ocr_pages` are the pages whose text objects are mostly drawn invisible (render mode 3), a scan with OCR text behind it; `is_scan` is more than `VERIFY_MAX_TEXT_LESS_SHARE` of a PDF's pages text-less or OCR'd, a page both counted once. `load_verify_document(name)` reads an entry by its recorded format: a PDF through **`load_lines_cached`**, three cache layers in `corpus/.cache/`, each holding different data and stable below volatile: Docling's reading (`cltrplusf.corpus.reading`, `.docling`, OCR off), the words of each page Docling found a table on (`load_words_cached`: `read_words` opens the PDF through `rupees_decoded` and places `facts.line_rows.page_words` on the page as displayed by its stated rotation, boxes to 0.01 pt; `<doc>-words-<pdf digest>-<words fingerprint>.json.gz`, the fingerprint over that code, `line_rows.GRID` and `cltrplusf.parse.fingerprint()`), and the document as the cross-check reads it (`<doc>-lines-<pdf digest>-<lines fingerprint>.json`: rendered from the `.docling` by `elements_of` and `assembled` in memory, then `with_line_rows`; the fingerprint over the whole `facts.line_rows` module, `facts.printed`, `with_line_rows`, `VERIFY_LINE_GAP`, `VERIFY_BAND_MIN_SHARE`, `VERIFY_WRAP_GAP`, the words fingerprint and the ingest fingerprint, so a new helper there cannot go stale), so a re-rowing change rebuilds only the last layer (about a minute for the 108 filed PDFs) and never re-reads a PDF. Each layer writes aside and moves into place, rebuilds a file that does not read back, and sweeps superseded ones. **`with_line_rows(document, parsed, words)`** matches each rendered table to Docling's next table whose rows it contains (ValueError when none does) and replaces its body with `facts.line_rows.line_rows`, keeping its captions, footnotes and Docling's rows above the first of two figures, and capping its header count and section marks at those kept; a table `layout` refuses, or with no word in its body, stays as Docling read it; an HTML filing through Docling's HTML reader and `html_elements` (one page, body items in reading order, tables by `table_rows`, a lone `%` cell joined to the figure before it by `percent_joined`, and a table holding several statements split by `statement_starts` before the text rows leading to each row of two or more dates that follows figures, each part its own element with sections re-based and Docling's header count on the first only), not cached. `is_ocr_scan` is a scan that is within `VERIFY_MAX_TEXT_LESS_SHARE` on its text-less pages alone, its pages OCR'd. **`refusal(name, entry, ocr_tickers)`** says why an entry cannot be read: not flagged (`ocr_pages` included), or a scan, unless it `is_ocr_scan` and its company is in `VERIFY_OCR_TICKERS`. `usable_readings` lists every results or annual report reading that can be read: each filed copy `refusal` allows and each built re-OCR'd reading (the cross-check's and the table pages' list). `load_verify_document` raises KeyError for a name not in the manifest and ValueError for any refusal; `facts.crosscheck` leaves refused documents out. `reading_fingerprint()` hashes every reading's fingerprint (re-rowed PDF, re-OCR, HTML) with which reading is used, for the cross-check's stamps.
 - **Gotchas:** HTML has no pages, so `retrieval.corpus.elements_of`, which places every item by its PDF page, drops all of it; hence `html_elements`. Annual reports carry a few text-less pages (covers, photos, the AGM notice), never in the statements: at most 16 of 585. SEC filers lay several statements in one `<table>`, and HDFC Bank's put `%` in a cell of its own.
 - **History:** 2026-11-24: filed PDFs re-rowed by their printed lines, through three cache layers (Vedant: every table, for one reading; cache only what is expensive and stable, nothing twice). 2026-10-31: created. 9 of HDFC Bank's 12 NSE results PDFs FY24-FY26 and 16 pages of ICICI Bank's Sep-2024 are scans; OCR was tried (RapidOCR, read cleanly) and dropped for the same filings' text on SEC EDGAR, filed as 6-K exhibits for the banks' ADRs. 2026-11-02: every ICICI Bank results PDF and three of HDFC Bank's turned out to be scans with an OCR text layer, which the text-less test missed; `ocr_pages` added and those 14 replaced by their SEC copies, checked figure by figure against the PDFs. 2026-11-07: the seven ind-as companies' 84 quarterly results fetched from NSE (76 are scans with OCR text behind, as their sites and NSE's integrated filings also hold; BSE refuses automated clients) and their 21 annual reports, all with text; OCR'd scans read for `VERIFY_OCR_TICKERS` (Vedant: one tier with text PDFs, told apart by the stamp). Five annual reports also in the retrieval corpus (ITC FY25, Reliance and Tata Motors FY24-FY25) are its copies, `copied_from`, since the parse cache holds one entry per name and two editions evict each other. 2026-11-08: verify documents cached under `doc_id_of` names (200 entries moved, 16 copied where an identical corpus or training PDF keeps the old name), after seven training reports turned out to clash; Bajaj Auto FY24 (130 photos up to 88 MP, 18.7 GB) parsed on Kaggle at `main`, its fingerprints matching.
 - **Decided in:** LOG.md 10-31 · `docs/facts-db.md`
@@ -3111,8 +3111,9 @@ extraction.synthetic —imports→ evals.dataset.load_jsonl
 extraction.synthetic —imports→ extraction.headlines.{DATASET, Extraction, METRICS, VARIANTS, headline_request, load_directory, word_runs}
 extraction.synthetic —imports→ llm.adapters.{build, spec}
 extraction.synthetic —imports→ llm.adapters.openai.OpenAI
+facts.__main__ —imports→ cltrplusf.corpus
 facts.__main__ —imports→ cltrplusf.chunk.{Document, Table}
-facts.__main__ —imports→ cltrplusf.corpus.{assembled, elements_of, parse_cached}
+facts.__main__ —imports→ cltrplusf.rendering.rendered
 facts.__main__ —imports→ facts.build.build
 facts.__main__ —imports→ facts.cfg_facts.{CROSSCHECK_SAMPLE, CROSSCHECK_SEED, FACTS_MATCH_METHOD, FACTS_TICKERS, FACTS_YEARS, REVIEW_PAGE_SEED, TABLE_PAGE_SEED, TAXONOMY_PACKAGES, VERIFY_REOCR_MAX_GB, VERIFY_REOCR_POLL_S, VERIFY_TICKERS}
 facts.__main__ —imports→ facts.coverage.{evaluate, fundamentals_figures, table_figures, teacher_figures, write_report}
@@ -3158,11 +3159,13 @@ facts.derived_concepts —imports→ facts.cfg_facts.COMPANY_SCOPES
 facts.derived_concepts —imports→ facts.formulas.FORMULAS
 facts.derived_concepts —imports→ facts.lookup.{Period, as_time, instants, opening_of, span}
 facts.derived_concepts —imports→ facts.store.{Writer, XBRL_TIERS, covers, normal_scope, scope_refusal, scopes_of, write_derived_concept}
-facts.documents —imports→ cltrplusf.{corpus, printed}
+facts.documents —imports→ cltrplusf.{printed, rendering}
 facts.documents —imports→ cltrplusf.chunk.Document
 facts.documents —imports→ cltrplusf.config.{DOCLING_DEVICE, DOCLING_QUEUE_MAX_SIZE}
-facts.documents —imports→ cltrplusf.corpus.{CACHE_DIR, CORPUS_DIR, Element, StoredDocument, assembled, captions_restored, document_from_json, elements_of, header_rows, section_rows, table_rows, write_cached}
+facts.documents —imports→ cltrplusf.corpus.{CACHE_DIR, CORPUS_DIR, StoredDocument, document_from_json, write_cached}
 facts.documents —imports→ cltrplusf.filed.{lines_fingerprint, load_lines_cached}
+facts.documents —imports→ cltrplusf.parse.captions_restored
+facts.documents —imports→ cltrplusf.rendering.{Element, assembled, elements_of, header_rows, section_rows, table_rows}
 facts.documents —imports→ docling.datamodel.accelerator_options.{AcceleratorDevice, AcceleratorOptions}
 facts.documents —imports→ docling.datamodel.base_models.InputFormat
 facts.documents —imports→ docling.datamodel.pipeline_options.{OcrMode, PdfPipelineOptions, RapidOcrOptions}
